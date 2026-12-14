@@ -1,5 +1,7 @@
 # NJAU-Tex-Thesis
 
+**[预览排版样例（PDF，5 页）](sample.pdf)** · [查看样例源码](tests/sample.tex)
+
 南京农业大学本科生毕业论文 LaTeX 模板（理工科版）。基于原项目重启维护，支持模块化排版、独立编译与保存自动预览。让排版更简单，把时间留给思考与创作。
 
 可以从 [main.tex](main.tex) 开始写整篇论文，也可以先[改个封面](tests/cover.tex)、[试写一章](tests/chapter.tex)。在 VS Code 里改完保存，就能单独预览正在写的部分。
@@ -21,6 +23,8 @@
 ## 快速开始
 
 安装带中文支持的 TeX Live 或 MacTeX，以及 VS Code 的 LaTeX Workshop 扩展。用 VS Code 打开包含 `main.tex` 的整个文件夹，让项目里的 [编译配置](.vscode/settings.json) 生效。项目使用 `latexmk` 调用 XeLaTeX。
+
+想看整套排版，可以修改并保存 [tests/sample.tex](tests/sample.tex)。生成的 `out/tests/sample.pdf` 包含封面、目录、中英文摘要、正文和参考文献。样例使用独立数据，不会改动正式论文。
 
 ## 只调一个部分
 

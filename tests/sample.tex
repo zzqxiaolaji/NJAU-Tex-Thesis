@@ -1,0 +1,96 @@
+% 整体预览使用独立的示例数据，不读取正式论文的 config.tex 和 chapters/。
+\documentclass[oneside]{ctexbook}
+\usepackage{../template/base,../template/cover,../template/toc}
+\usepackage{../template/abstract,../template/chapter,../template/references}
+\usepackage{tikz}
+\usepackage[hidelinks,hypertexnames=false,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={南京农业大学本科生毕业论文排版示例},pdfauthor={NJAU-Tex-Thesis}}
+
+\thesissetup{
+  title         = {本科生毕业论文排版示例\newline 公式、图表与文献引用},
+  author        = {张三},
+  college       = {农学院},
+  major         = {农学},
+  class         = {农学示例班},
+  student-id    = {00000000},
+  supervisor    = {李四},
+  position      = {教授},
+  date          = {2026 年 12 月},
+  title-en      = {Undergraduate Thesis Sample\\Equations, Figures, Tables and Citations},
+  author-en     = {San Zhang},
+  major-en      = {Agronomy},
+  supervisor-en = {Si Li}
+}
+
+\begin{document}
+\pdfbookmark[0]{封面}{cover}
+\makecover
+
+\frontmatter
+\phantomsection
+\thesiscontents
+\clearpage
+\phantomsection
+\begin{cnabstract}{论文排版；交叉引用；三角形点阵}
+  本文以正整数求和为例，展示行间公式、插图和三线表的排版。图中用点阵表示前若干个正整数的和，表中列出对应的计算结果。正文通过标签引用公式、图和表，读者可点击编号跳转到相应位置。
+\end{cnabstract}
+
+\phantomsection
+\begin{enabstract}{thesis formatting, cross-references, triangular dot patterns}
+  This sample illustrates how to typeset an equation, a figure and a table using the sum of the first \(n\) positive integers. Triangular arrays of dots show how the sum grows. The table lists the corresponding values. Click a numbered reference in the text to jump to the equation, figure or table.
+\end{enabstract}
+
+\mainmatter
+\chapter{公式、图表与文献引用}
+\section{行内公式与行间公式}
+把前 \(n\) 个正整数的和记作 \(S_n\)。例如，\(S_3=1+2+3=6\)。
+将同一列数按正序和倒序相加，每一对数的和都是 \(n+1\)，因此
+\begin{equation}
+  \label{eq:sum}
+  S_n = \sum_{k=1}^{n} k = \frac{n(n+1)}{2}.
+\end{equation}
+
+\section{图表与交叉引用}
+\subsection{插图}
+图~\ref{fig:dots} 中，每个点阵的第 \(k\) 行有 \(k\) 个点。
+例如，从三排增加到四排时，点数从 6 增加到 10，恰好比原来多了 4 个。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=6mm,y=5mm]
+    \foreach \n in {2,3,4,5} {
+      \begin{scope}[xshift=\n*34mm]
+        \foreach \row in {1,...,\n}
+          \foreach \col in {1,...,\row}
+            \fill[teal!65!black] ({\col-(\row+1)/2},{\n-\row}) circle (2.2pt);
+        \node[below] at (0,-.45) {\small \(n=\n\)};
+      \end{scope}
+    }
+  \end{tikzpicture}
+  \caption{不同排数的三角形点阵}\label{fig:dots}
+\end{figure}
+
+\subsection{三线表}
+由式~\eqref{eq:sum} 可得表~\ref{tab:sum}。五排点阵共有 \(5\times6/2=15\) 个点。
+\begin{table}[htbp]
+  \centering
+  \caption{排数与点数的对应关系}\label{tab:sum}
+  \begin{tabular*}{.72\linewidth}{@{\hspace{1em}\extracolsep{\fill}}lcccc@{\hspace{1em}}}
+    \toprule
+    排数 \(n\)   & 2 & 3 & 4 & 5 \\
+    \midrule
+    点数 \(S_n\) & 3 & 6 & 10 & 15 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\section{文献引用}
+单篇文献用上标标注\cite{book}。连续编号的多篇文献合并显示\cite{book,journal,thesis}。
+
+\backmatter
+\begin{thebibliography}{9}
+  \bibitem{book} 作者. 书名[M]. 出版地：出版社，年份.
+  \bibitem{journal} 作者. 文章题名[J]. 期刊名，年份，卷号(期号)：起止页码.
+  \bibitem{thesis} 作者. 学位论文题名[D]. 所在地：学校，年份.
+\end{thebibliography}
+\end{document}
