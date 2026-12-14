@@ -1,0 +1,19 @@
+\documentclass[oneside]{ctexbook}
+\usepackage{../template/base,../template/toc}
+
+% 直接提供目录项和页码，无需预先编译正文。
+\newcommand{\entry}[3]{%
+  \addtocontents{toc}{\protect\contentsline{#1}{#2}{#3}{}}}
+
+\begin{document}
+\frontmatter
+\thesiscontents
+\entry{chapter}{摘要}{II}
+\entry{chapter}{Abstract}{II}
+\entry{chapter}{\protect\numberline{第~1~章}绪论}{1}
+\entry{section}{\protect\numberline{1.1}节标题}{2}
+\entry{subsection}{\protect\numberline{1.1.1}小节标题}{3}
+\entry{chapter}{\protect\numberline{第~10~章}跨行章标题示例，用于检查两位数章号、长标题换行后的缩进以及右侧页码的对齐方式}{98}
+\entry{section}{\protect\numberline{10.1}节标题}{100}
+\entry{chapter}{参考文献}{101}
+\end{document}

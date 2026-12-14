@@ -1,0 +1,19 @@
+% !TeX root = ../tests/chapter.tex
+\ProvidesPackage{\@currpath chapter}[2026/12/14 NJAU chapters]
+\RequirePackage{amsmath,unicode-math}
+\setmathfont{texgyretermes-math.otf}
+\RequirePackage{booktabs,tabularx,multirow,caption}
+\RequirePackage[chapter]{algorithm}
+\RequirePackage{algorithmic,siunitx,enumitem}
+
+\ctexset{
+  section = {format = \heiti\zihao{-4}, beforeskip = 1.5ex, afterskip = .5ex},
+  subsection = {format = \fangsong\zihao{-4}},
+  figurename = 图, tablename = 表
+}
+\AddToHook{cmd/mainmatter/after}{\zihao{-4}\songti}
+\setlist{nosep}
+\floatname{algorithm}{算法}
+\DeclareCaptionFont{thesiscaption}{\zihao{-5}\heiti}
+\captionsetup{font=thesiscaption,labelsep=space,justification=centering,skip=6pt}
+\newcommand{\dif}{\mathop{}\!\mathrm{d}}

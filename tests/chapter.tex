@@ -1,0 +1,43 @@
+\documentclass[oneside]{ctexbook}
+\usepackage{../template/base,../template/chapter,../template/references}
+
+\begin{document}
+\mainmatter
+\chapter{章标题}
+\section{节标题}
+正文中的行内公式为 $a^2+b^2=c^2$，行间公式见式~\eqref{eq:sum}。
+\begin{equation}
+  \label{eq:sum}
+  S_n = \sum_{k=1}^{n} k = \frac{n(n+1)}{2}
+\end{equation}
+
+\subsection{图表与交叉引用}
+见图~\ref{fig:demo} 和表~\ref{tab:demo}。
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.32\linewidth]{example-image-a}
+  \caption{图题}\label{fig:demo}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{表题}\label{tab:demo}
+  \begin{tabular}{lcc}
+    \toprule
+    项目 & 第一列 & 第二列 \\
+    \midrule
+    甲 & 1 & 2 \\
+    乙 & 3 & 4 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{文献引用}
+在句末插入引用\cite{demo}。
+
+% 仅在本测试页展示引用效果。
+\renewcommand{\bibsection}{}
+\begin{thebibliography}{9}
+  \bibitem{demo} 作者. 题名[M]. 出版地：出版社，年份.
+\end{thebibliography}
+\end{document}

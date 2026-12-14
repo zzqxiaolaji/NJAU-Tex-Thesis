@@ -1,0 +1,34 @@
+% !TeX root = ../tests/abstract.tex
+\ProvidesPackage{\@currpath abstract}[2026/12/14 NJAU abstracts]
+
+\newenvironment{cnabstract}[1]{%
+  \clearpage
+  \begin{center}
+    {\heiti\zihao{3}\njau@title\par}
+    \medskip
+    {\fangsong\zihao{-4}\njau@major\quad 学生\enspace\njau@author\\
+      指导教师\quad\njau@supervisor\par}
+  \end{center}
+  \zihao{5}\def\njau@keywords{#1}%
+  \addcontentsline{toc}{chapter}{摘要}%
+  \noindent{\heiti 摘要：}\ignorespaces
+}{%
+  \par\addcontentsline{toc}{chapter}{关键词}%
+  \noindent{\heiti 关键词：}\njau@keywords\par
+}
+
+\newenvironment{enabstract}[1]{%
+  \vspace{135pt minus 100pt}
+  \begin{center}
+    {\zihao{3}\njau@titleEN\par}
+    \medskip
+    {\zihao{-4}Student majoring in \njau@majorEN\quad\njau@authorEN\\
+      Tutor\quad\njau@supervisorEN\par}
+  \end{center}
+  \zihao{5}\def\njau@keywords{#1}%
+  \addcontentsline{toc}{chapter}{Abstract}%
+  \noindent\textbf{Abstract: }\ignorespaces
+}{%
+  \par\addcontentsline{toc}{chapter}{Key words}%
+  \noindent\textbf{Key words: }\njau@keywords\par
+}

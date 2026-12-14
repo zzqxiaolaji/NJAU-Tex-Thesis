@@ -1,0 +1,8 @@
+% !TeX root = ../tests/references.tex
+\ProvidesPackage{\@currpath references}[2026/12/14 NJAU references]
+\RequirePackage[super,square,sort&compress]{natbib}
+\setlength{\bibsep}{0pt}
+\renewcommand{\bibfont}{\zihao{5}}
+\renewcommand{\bibsection}{%
+  \chapter*{\heiti\zihao{-4}\bibname}%
+  \addcontentsline{toc}{chapter}{\bibname}}

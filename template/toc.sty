@@ -1,0 +1,19 @@
+% !TeX root = ../tests/toc.tex
+\ProvidesPackage{\@currpath toc}[2026/12/14 NJAU contents]
+\RequirePackage[titles]{tocloft}
+\ctexset{contentsname={\heiti\zihao{4}目\quad 录}}
+\renewcommand{\cftdot}{$\cdot$}
+\renewcommand{\cftdotsep}{1.5}
+\setlength{\cftbeforechapskip}{10pt}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftchapnumwidth}{5em}
+\setlength{\cftsecnumwidth}{3em}
+\setlength{\cftsubsecnumwidth}{4em}
+
+\newcommand{\thesiscontents}{%
+  \clearpage
+  \addcontentsline{toc}{chapter}{目录}%
+  \begingroup
+    \linespread{1}\selectfont
+    \tableofcontents
+  \endgroup}
