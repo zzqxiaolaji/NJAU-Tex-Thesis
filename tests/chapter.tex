@@ -1,4 +1,4 @@
-\documentclass[oneside]{ctexbook}
+\documentclass[oneside,zihao=-4]{ctexbook}
 \usepackage{../template/base,../template/chapter,../template/references}
 
 \begin{document}
@@ -16,15 +16,15 @@
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=.32\linewidth]{example-image-a}
-  \caption{图题}\label{fig:demo}
+  \bicaption{图题}{Figure caption}\label{fig:demo}
 \end{figure}
 
 \begin{table}[htbp]
   \centering
-  \caption{表题}\label{tab:demo}
+  \bicaption{表题}{Table caption}\label{tab:demo}
   \begin{tabular}{lcc}
     \toprule
-    项目 & 第一列 & 第二列 \\
+    \heiti 项目 & \heiti 第一列 & \heiti 第二列 \\
     \midrule
     甲 & 1 & 2 \\
     乙 & 3 & 4 \\
@@ -38,6 +38,6 @@
 % 仅在本测试页展示引用效果。
 \renewcommand{\bibsection}{}
 \begin{thebibliography}{9}
-  \bibitem{demo} 作者. 题名[M]. 出版地：出版社，年份.
+  \bibitem{demo} 作者. 题名[M]. 出版地: 出版社, 年份.
 \end{thebibliography}
 \end{document}

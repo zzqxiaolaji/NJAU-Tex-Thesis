@@ -1,11 +1,12 @@
-\documentclass[oneside]{ctexbook}
-\usepackage{template/base,template/cover,template/toc}
+\documentclass[oneside,zihao=-4]{ctexbook}
+\usepackage{template/base,template/cover,template/declaration,template/toc}
 \usepackage{template/abstract,template/chapter,template/references}
 \usepackage{subfiles}
 \input{config}
 
 \begin{document}
 \makecover
+\makedeclaration
 
 \frontmatter
 \thesiscontents
@@ -14,7 +15,11 @@
 \mainmatter
 \subfile{chapters/chap01}
 \subfile{chapters/chap02}
+\subfile{chapters/conclusion}
 
 \backmatter
 \subfile{chapters/references}
+% \subfile{chapters/appendix}
+% \subfile{chapters/achievements}
+\subfile{chapters/acknowledgements}
 \end{document}

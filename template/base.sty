@@ -1,10 +1,9 @@
 % !TeX root = ../main.tex
 \ProvidesPackage{\@currpath base}[2026/12/14 NJAU thesis settings]
-\RequirePackage[a4paper,top=25mm,bottom=20mm,left=25mm,right=30mm,
-                headheight=5mm,headsep=2.5mm,footskip=5mm]{geometry}
-\RequirePackage{graphicx}
+\RequirePackage[a4paper,margin=20mm,bindingoffset=5mm,
+                headheight=5mm,headsep=1.5mm,footskip=5mm,includefoot]{geometry}
+\RequirePackage{graphicx,fancyhdr}
 \graphicspath{{pic/}{../pic/}}
-\pagestyle{plain}
 
 % 中文正文由 ctexbook 选择系统字体。
 \IfFontExistsTF{Times New Roman}
@@ -20,25 +19,51 @@
   author        .tl_set:N = \njau@author,
   college       .tl_set:N = \njau@college,
   major         .tl_set:N = \njau@major,
-  class         .tl_set:N = \njau@class,
   student-id    .tl_set:N = \njau@id,
   supervisor    .tl_set:N = \njau@supervisor,
   position      .tl_set:N = \njau@position,
   date          .tl_set:N = \njau@date,
   date         .initial:n = \today,
   title-en      .tl_set:N = \njau@titleEN,
-  author-en     .tl_set:N = \njau@authorEN,
-  major-en      .tl_set:N = \njau@majorEN,
-  supervisor-en .tl_set:N = \njau@supervisorEN
+  % 兼容旧配置。自然科学版封面和摘要不显示以下字段。
+  class         .code:n = {},
+  author-en     .code:n = {},
+  major-en      .code:n = {},
+  supervisor-en .code:n = {}
 }
 \NewDocumentCommand \thesissetup { m } { \keys_set:nn { njau } {#1} }
 \ExplSyntaxOff
 
+\linespread{1}
+\newcommand{\njau@bodyfont}{\songti\fontsize{12bp}{20bp}\selectfont}
+\AtBeginDocument{%
+  \njau@bodyfont
+  \setlength{\parindent}{2em}%
+  \setlength{\parskip}{0pt}%
+  \raggedbottom}
+
 \ctexset{
   chapter = {
-    name = {第~,~章}, number = \arabic{chapter},
-    format = \centering\fangsong\zihao{4},
-    beforeskip = 0pt, afterskip = 20pt
+    name = {第,章}, number = \chinese{chapter}, aftername = \hspace{.5em},
+    format = \centering\heiti\fontsize{16bp}{20bp}\selectfont,
+    beforeskip = 12bp, afterskip = 18bp, afterindent = true,
+    pagestyle = plain
   }
 }
-\AddToHook{cmd/frontmatter/after}{\pagenumbering{Roman}}
+
+% 章首页也采用相同的页眉。前置部分只有页码，正文及文后部分有页眉。
+\newif\ifnjau@runninghead
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyhead[C]{\songti\fontsize{9bp}{11bp}\selectfont
+    \ifnjau@runninghead 南京农业大学本科毕业论文（设计）\fi}%
+  \fancyfoot[C]{\fontsize{9bp}{11bp}\selectfont\thepage}%
+  \renewcommand{\headrulewidth}{\ifnjau@runninghead .75bp\else 0pt\fi}}
+\pagestyle{plain}
+\AddToHook{cmd/frontmatter/after}{\njau@runningheadfalse}
+\AddToHook{cmd/mainmatter/after}{\njau@runningheadtrue\njau@bodyfont}
+\AddToHook{cmd/backmatter/after}{\njau@runningheadtrue}
+
+\newcommand{\thesisbackchapter}[1]{%
+  \chapter*{#1}%
+  \addcontentsline{toc}{chapter}{#1}}

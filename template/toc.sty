@@ -1,19 +1,21 @@
 % !TeX root = ../tests/toc.tex
 \ProvidesPackage{\@currpath toc}[2026/12/14 NJAU contents]
 \RequirePackage[titles]{tocloft}
-\ctexset{contentsname={\heiti\zihao{4}目\quad 录}}
-\renewcommand{\cftdot}{$\cdot$}
-\renewcommand{\cftdotsep}{1.5}
-\setlength{\cftbeforechapskip}{10pt}
+\ctexset{contentsname={目\quad 录}}
+\renewcommand{\cftdotsep}{.45}
 \renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
-\setlength{\cftchapnumwidth}{5em}
-\setlength{\cftsecnumwidth}{3em}
-\setlength{\cftsubsecnumwidth}{4em}
+\renewcommand{\cftchapfont}{\normalfont\songti\fontsize{14bp}{20bp}\selectfont}
+\renewcommand{\cftchappagefont}{\cftchapfont}
+\setlength{\cftbeforechapskip}{0pt}
+\cftsetindents{chapter}{0pt}{4em}
+\cftsetindents{section}{2em}{1.6em}
+\cftsetindents{subsection}{2em}{2.6em}
 
 \newcommand{\thesiscontents}{%
   \clearpage
-  \addcontentsline{toc}{chapter}{目录}%
+  \pagenumbering{roman}%
   \begingroup
-    \linespread{1}\selectfont
+    \ctexset{chapter={beforeskip=8bp,afterskip=64bp}}%
+    \fontsize{14bp}{20bp}\selectfont
     \tableofcontents
   \endgroup}

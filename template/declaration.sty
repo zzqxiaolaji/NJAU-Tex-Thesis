@@ -1,0 +1,24 @@
+% !TeX root = ../tests/declaration.tex
+\ProvidesPackage{\@currpath declaration}[2026/12/14 NJAU declarations]
+\newcommand{\njau@statement}[1]{%
+  {\centering\heiti\fontsize{18bp}{24bp}\selectfont
+    南京农业大学本科生毕业论文（设计）#1\par}%
+  \vspace{28bp}}
+\newcommand{\njau@blankdate}{日期：\hspace{3em}年\hspace{2em}月\hspace{2em}日}
+\newcommand{\makedeclaration}{%
+  \clearpage\thispagestyle{empty}%
+  \begingroup
+  \njau@bodyfont
+  \vspace*{18bp}%
+  \njau@statement{原创性声明}
+  本人郑重声明：所呈交的毕业论文（设计），是本人在导师的指导下，独立进行研究工作所取得的成果。除文中已经注明引用的内容外，本论文不包含任何其他个人或集体已经发表或撰写过的作品成果。对本文的研究做出重要贡献的个人和集体，均已在文中以明确方式标明。本人完全意识到本声明的法律结果由本人承担。\par
+  \vspace{40bp}
+  \indent 论文作者签名：\hfill\njau@blankdate\hspace*{4em}\par
+  \vspace{140bp}
+  \njau@statement{使用授权声明}
+  本学位论文作者完全了解学校有关保留、使用毕业论文（设计）的规定，同意学校保留并向国家有关部门或机构送交论文的复印件和电子版，允许论文被查阅和借阅。本人授权南京农业大学教务处可以将本毕业论文（设计）的全部或部分内容编入有关数据库进行检索，可以采用影印、缩印或扫描等复制手段保存和汇编毕业论文（设计）。\par
+  \vspace{20bp}
+  \indent\makebox[.48\linewidth][l]{论文作者签名：}导师签名：\par
+  \indent\makebox[.48\linewidth][l]{\njau@blankdate}\njau@blankdate\par
+  \clearpage
+  \endgroup}

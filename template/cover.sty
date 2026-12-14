@@ -1,15 +1,9 @@
 % !TeX root = ../tests/cover.tex
 \ProvidesPackage{\@currpath cover}[2026/12/14 NJAU cover]
 
-% 姚体仅在封面内使用。
-\newcommand{\njau@useyao}[1]{%
-  \newfontfamily\njau@latin{#1}%
-  \newCJKfontfamily\njau@yao{#1}%
-  \newcommand{\njau@coverfont}{\njau@latin\njau@yao}}
-\IfFontExistsTF{FZYTK--GBK1-0}{\njau@useyao{FZYTK--GBK1-0}}{%
-  \IfFontExistsTF{FZYaoTi}{\njau@useyao{FZYaoTi}}{%
-    \newcommand{\njau@coverfont}{\fangsong}%
-    \PackageWarning{cover}{FZYaoTi unavailable, using FangSong}}}
+\IfFontExistsTF{STZhongsong}
+  {\newCJKfontfamily\njau@coverfont{STZhongsong}}
+  {\newcommand{\njau@coverfont}{\songti}}
 
 % 每行文字下绘制一条等宽横线，题目至少保留两行。
 \newcommand{\njau@field}[3][1]{%
@@ -25,33 +19,32 @@
     \nointerlineskip\box0}}
 \newcommand{\njau@row}[2]{%
   \nointerlineskip\hbox to \linewidth{\hfil
-    \vtop{\kern0pt\hbox{\strut\makebox[4em][s]{#1}：}}#2}}
+    \vtop{\kern0pt\hbox{\strut\makebox[4em][s]{#1}：}}#2\hfil}}
 
 \newcommand{\makecover}{%
   \clearpage
   \thispagestyle{empty}%
   \begingroup
-    \centering\njau@coverfont
-    \includegraphics[width=6.4cm]{top.png}\par
-    \vspace{24pt}
-    {\zihao{-0}本科生毕业论文（设计）\par}
-    \vspace{54pt}
-    \includegraphics[width=2.9cm]{logo.jpg}\par
+    \noindent\hspace*{5bp}\includegraphics[width=75.75bp]{logo.jpg}\par
+    \centering
+    \nointerlineskip
+    \vspace{4bp}
+    \includegraphics[width=200.25bp]{top.png}\par
+    \vspace{12bp}
+    {\njau@coverfont\fontsize{36bp}{44bp}\selectfont 本科生毕业论文（设计）\par}
     \vfill
-    \linespread{1}\fontsize{16bp}{32.5pt}\selectfont
-    \vbox{
+    \heiti\fontsize{16bp}{35bp}\selectfont
+    \vbox{%
       \njau@row{题\hfill 目}{\njau@field[2]{10cm}{\njau@title}}
       \njau@row{姓\hfill 名}{\njau@field{10cm}{\njau@author}}
+      \njau@row{学\hfill 号}{\njau@field{10cm}{\njau@id}}
       \njau@row{学\hfill 院}{\njau@field{10cm}{\njau@college}}
       \njau@row{专\hfill 业}{\njau@field{10cm}{\njau@major}}
-      \njau@row{班\hfill 级}{\njau@field{10cm}{\njau@class}}
-      \njau@row{学\hfill 号}{\njau@field{10cm}{\njau@id}}
       \njau@row{指导教师}{\hbox to 10cm{%
-        \njau@field{3.8cm}{\njau@supervisor}\hfil
-        \vtop{\kern0pt\hbox{\strut 职称：}}\njau@field{3.8cm}{\njau@position}}}}
-    \vspace{40pt}
-    \linespread{1.3}\zihao{3}\njau@date\par
-    南京农业大学教务处制\par
-    \vspace*{35pt}
+        \njau@field{4.8cm}{\njau@supervisor}\hfil
+        \vtop{\kern0pt\hbox{\strut 职称\enspace}}\njau@field{3.5cm}{\njau@position}}}}
+    \vfill
+    {\songti\njau@date\par}
+    \vspace*{42bp}
     \clearpage
   \endgroup}

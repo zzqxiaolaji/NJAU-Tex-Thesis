@@ -1,34 +1,37 @@
 % !TeX root = ../tests/abstract.tex
 \ProvidesPackage{\@currpath abstract}[2026/12/14 NJAU abstracts]
 
+\newcommand{\njau@abstracthead}[3]{%
+  \vspace*{12bp}%
+  \addcontentsline{toc}{chapter}{#3}%
+  {\centering #1\par
+    \vspace{25bp}%
+    #2\par}%
+  \vspace{19bp}%
+  \njau@bodyfont}
+
 \newenvironment{cnabstract}[1]{%
-  \clearpage
-  \begin{center}
-    {\heiti\zihao{3}\njau@title\par}
-    \medskip
-    {\fangsong\zihao{-4}\njau@major\quad 学生\enspace\njau@author\\
-      指导教师\quad\njau@supervisor\par}
-  \end{center}
-  \zihao{5}\def\njau@keywords{#1}%
-  \addcontentsline{toc}{chapter}{摘要}%
-  \noindent{\heiti 摘要：}\ignorespaces
+  \clearpage\pagenumbering{Roman}%
+  \def\njau@keywords{#1}%
+  \njau@abstracthead
+    {\heiti\fontsize{18bp}{24bp}\selectfont\njau@title}
+    {\heiti\fontsize{16bp}{20bp}\selectfont 摘\quad 要}
+    {摘\quad 要}%
+  \ignorespaces
 }{%
-  \par\addcontentsline{toc}{chapter}{关键词}%
-  \noindent{\heiti 关键词：}\njau@keywords\par
+  \par\vspace{20bp}%
+  \noindent{\heiti\zihao{4}关键词：}\njau@keywords\par
 }
 
 \newenvironment{enabstract}[1]{%
-  \vspace{135pt minus 100pt}
-  \begin{center}
-    {\zihao{3}\njau@titleEN\par}
-    \medskip
-    {\zihao{-4}Student majoring in \njau@majorEN\quad\njau@authorEN\\
-      Tutor\quad\njau@supervisorEN\par}
-  \end{center}
-  \zihao{5}\def\njau@keywords{#1}%
-  \addcontentsline{toc}{chapter}{Abstract}%
-  \noindent\textbf{Abstract: }\ignorespaces
+  \clearpage
+  \def\njau@keywords{#1}%
+  \njau@abstracthead
+    {\bfseries\fontsize{16bp}{20bp}\selectfont\MakeUppercase{\njau@titleEN}}
+    {\bfseries\fontsize{16bp}{20bp}\selectfont ABSTRACT}
+    {ABSTRACT}%
+  \ignorespaces
 }{%
-  \par\addcontentsline{toc}{chapter}{Key words}%
-  \noindent\textbf{Key words: }\njau@keywords\par
+  \par\vspace{40bp}%
+  \noindent{\bfseries\zihao{4}KEY WORDS: }\njau@keywords\par
 }

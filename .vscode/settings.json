@@ -4,6 +4,7 @@
   "latex-workshop.latex.autoBuild.interval": 0,
   "latex-workshop.latex.rootFile.useSubFile": true,
   "latex-workshop.latex.rootFile.doNotPrompt": true,
+  "latex-workshop.latex.build.fromFolder": ".",
   "latex-workshop.latex.outDir": "%WORKSPACE_FOLDER%/out/%RELATIVE_DIR%",
   "latex-workshop.latex.recipe.default": "latexmk (XeLaTeX)",
   "latex-workshop.latex.recipes": [

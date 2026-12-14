@@ -6,14 +6,29 @@
 \RequirePackage[chapter]{algorithm}
 \RequirePackage{algorithmic,siunitx,enumitem}
 
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
 \ctexset{
-  section = {format = \heiti\zihao{-4}, beforeskip = 1.5ex, afterskip = .5ex},
-  subsection = {format = \fangsong\zihao{-4}},
+  section = {
+    format = \raggedright\heiti\fontsize{14bp}{20bp}\selectfont,
+    aftername = \hspace{.5em}, beforeskip = 0pt, afterskip = 0pt, afterindent = true
+  },
+  subsection = {
+    format = \raggedright\njau@bodyfont,
+    aftername = \hspace{.5em}, beforeskip = 0pt, afterskip = 0pt, afterindent = true
+  },
   figurename = 图, tablename = 表
 }
-\AddToHook{cmd/mainmatter/after}{\zihao{-4}\songti}
 \setlist{nosep}
 \floatname{algorithm}{算法}
-\DeclareCaptionFont{thesiscaption}{\zihao{-5}\heiti}
+\renewcommand{\thefigure}{\arabic{chapter}-\arabic{figure}}
+\renewcommand{\thetable}{\arabic{chapter}-\arabic{table}}
+\AtBeginEnvironment{tabular}{\songti\zihao{5}}
+\DeclareCaptionFont{thesiscaption}{\zihao{5}\heiti}
 \captionsetup{font=thesiscaption,labelsep=space,justification=centering,skip=6pt}
+\newcommand{\njau@en@figure}{Figure}
+\newcommand{\njau@en@table}{Table}
+\newcommand{\bicaption}[2]{%
+  \caption[#1]{#1\\\csname njau@en@\@captype\endcsname\space
+    \csname the\@captype\endcsname\quad #2}}
 \newcommand{\dif}{\mathop{}\!\mathrm{d}}
